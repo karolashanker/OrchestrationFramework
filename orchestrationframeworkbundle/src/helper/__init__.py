@@ -7,8 +7,10 @@ Modules:
     notifications    - SMTP email notifications and error alerting
     schema_utils     - schema inspection for tables and DataFrames
     test_runner      - lightweight unit-test registration, running and reporting
+    pipeline_creator - on-the-fly creation and start of Spark Declarative Pipelines
+    job_creator      - Lakeflow Job creation from task specs
 """
 
-from . import data_io, dataframe_utils, notifications, schema_utils, test_runner, type_conversions
+from . import data_io, dataframe_utils, job_creator, notifications, pipeline_creator, schema_utils, test_runner, type_conversions
 
-__all__ = ["data_io", "dataframe_utils", "notifications", "schema_utils", "test_runner", "type_conversions"]
+__all__ = ["data_io", "dataframe_utils", "job_creator", "notifications", "pipeline_creator", "schema_utils", "test_runner", "type_conversions"]
