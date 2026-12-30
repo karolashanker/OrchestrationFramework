@@ -6,7 +6,7 @@ resources:
         - glob:
             include: ../src/orders_pipeline/transformations/**
       catalog: customerorders
-      parent_path: ../src/orders_pipeline
-      root_path: ../src/orders_pipeline
+      parent_path: /Workspace/Shared/OrchestrationFramework/orchestrationframeworkbundle/src/orders_pipeline
+      root_path: /Workspace/Shared/OrchestrationFramework/orchestrationframeworkbundle/src/orders_pipeline
       schema: bronze
       serverless: true

@@ -7,8 +7,8 @@ resources:
             include: ../src/load_orders_data/transformations/**
       catalog: customerorders
       channel: CURRENT
-      parent_path: ../src/load_orders_data
+      parent_path: /Workspace/Shared/OrchestrationFramework/orchestrationframeworkbundle/src/load_orders_data
       photon: true
-      root_path: ../src/load_orders_data
+      root_path: /Workspace/Shared/OrchestrationFramework/orchestrationframeworkbundle/src/load_orders_data
       schema: bronze
       serverless: true
