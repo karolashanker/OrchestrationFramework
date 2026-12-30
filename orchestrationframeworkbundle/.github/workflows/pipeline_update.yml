@@ -34,29 +34,12 @@ jobs:
       - run: databricks bundle deploy
         working-directory: orchestrationframeworkbundle
         env:
+          DATABRICKS_HOST: https://dbc-077a165d-166d.cloud.databricks.com
           DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
           DATABRICKS_BUNDLE_TARGET: dev
 
-  # Validate, deploy, and then run the bundle.
-  pipeline_update:
-    name: 'Run pipeline update'
-    runs-on: ubuntu-latest
-
-    # Run the "deploy" job first.
-    needs:
-      - deploy
-
-    steps:
-      # Check out this repo, so that this workflow can access it.
-      - uses: actions/checkout@v3
-
-      # Use the downloaded Databricks CLI.
-      - uses: databricks/setup-cli@main
-
-      # Run the Databricks workflow named "sample_job" as defined in the
-      # bundle that was just deployed.
-      - run: databricks bundle run sample_job --refresh-all
-        working-directory: .
-        env:
-          DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
-          DATABRICKS_BUNDLE_TARGET: dev
+  # The "pipeline_update" job was removed: it ran `databricks bundle run
+  # sample_job`, a leftover from the default bundle template. This bundle
+  # defines pipelines (resources/*.pipeline.yml), not jobs, so there is no
+  # job to run. Pipeline updates are triggered from the Pipelines UI or
+  # `databricks pipelines start`.
