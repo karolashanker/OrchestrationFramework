@@ -12,3 +12,6 @@ resources:
       root_path: /Workspace/Shared/OrchestrationFramework/orchestrationframeworkbundle/src/load_orders_data
       schema: bronze
       serverless: true
+      configuration:
+        # Marker to verify CI deploys reach this pipeline; safe Spark-conf-level key.
+        ci.deploy.verification: ci-rerun-2026-12-30
