@@ -31,32 +31,13 @@ jobs:
 
       # Deploy the bundle to the "dev" target as defined
       # in the bundle's settings file.
+      # M2M OAuth with the CI service principal.
+      # GitHub secrets required: SP_CLIENT_ID, SP_CLIENT_SECRET.
       - run: databricks bundle deploy
         working-directory: orchestrationframeworkbundle
         env:
-          DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
+          DATABRICKS_HOST: https://dbc-077a165d-166d.cloud.databricks.com
+          DATABRICKS_CLIENT_ID: ${{ secrets.SP_CLIENT_ID }}
+          DATABRICKS_CLIENT_SECRET: ${{ secrets.SP_CLIENT_SECRET }}
           DATABRICKS_BUNDLE_TARGET: dev
 
-  # Validate, deploy, and then run the bundle.
-  pipeline_update:
-    name: 'Run pipeline update'
-    runs-on: ubuntu-latest
-
-    # Run the "deploy" job first.
-    needs:
-      - deploy
-
-    steps:
-      # Check out this repo, so that this workflow can access it.
-      - uses: actions/checkout@v3
-
-      # Use the downloaded Databricks CLI.
-      - uses: databricks/setup-cli@main
-
-      # Run the Databricks workflow named "sample_job" as defined in the
-      # bundle that was just deployed.
-      - run: databricks bundle run sample_job --refresh-all
-        working-directory: .
-        env:
-          DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
-          DATABRICKS_BUNDLE_TARGET: dev
