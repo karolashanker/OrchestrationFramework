@@ -10,3 +10,6 @@ __pycache__/
 # Local scratch
 *.log
 tmp/
+
+# Databricks dev-deploy pipeline artifacts (unsupported in Git folders)
+*.dbpipeline.json

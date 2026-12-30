@@ -1,0 +1,12 @@
+resources:
+  pipelines:
+    orders_pipeline:
+      name: Orders Pipeline
+      libraries:
+        - glob:
+            include: ../src/orders_pipeline/transformations/**
+      catalog: customerorders
+      parent_path: /Workspace/Shared/OrchestrationFramework/orchestrationframeworkbundle/src/orders_pipeline
+      root_path: /Workspace/Shared/OrchestrationFramework/orchestrationframeworkbundle/src/orders_pipeline
+      schema: bronze
+      serverless: true
