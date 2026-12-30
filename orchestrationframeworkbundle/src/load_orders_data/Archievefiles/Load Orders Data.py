@@ -82,23 +82,3 @@ def orders_silver():
         F.col("payment_method"),
         F.col("total_amount"),
     )
-
-
-# -----------------------------------------------------------------------------
-# Gold layer -- business-level aggregation of Orders data.
-#
-# A materialized view: batch read of silver with a simple GROUP BY, refreshed
-# (incrementally where possible) on every pipeline update. Publishing with a
-# fully-qualified name places it in the gold schema.
-# -----------------------------------------------------------------------------
-@dp.materialized_view(
-    name="customerorders.gold.orders_gold",
-    comment="Gold layer: total orders per day",
-)
-def orders_gold():
-    """Aggregates cleansed orders to one row per order date."""
-    return (
-        spark.read.table("customerorders.silver.orders_silver")
-        .groupBy(F.to_date("order_timestamp").alias("order_date"))
-        .agg(F.count("*").alias("total_orders"))
-    )

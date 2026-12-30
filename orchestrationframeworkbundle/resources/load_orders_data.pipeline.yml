@@ -1,0 +1,14 @@
+resources:
+  pipelines:
+    load_orders_data:
+      name: Load Orders Data
+      libraries:
+        - glob:
+            include: ../src/load_orders_data/transformations/**
+      catalog: customerorders
+      channel: CURRENT
+      parent_path: ../src/load_orders_data
+      photon: true
+      root_path: ../src/load_orders_data
+      schema: bronze
+      serverless: true
