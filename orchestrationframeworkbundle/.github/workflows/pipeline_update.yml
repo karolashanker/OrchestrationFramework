@@ -10,11 +10,8 @@ concurrency: 1
 # main branch or an existing pull request's head branch is updated.
 on:
   push:
-    #types:
-    #  - opened
-    #  - synchronize
     branches:
-      - main
+    - main
 
 jobs:
   # Used by the "pipeline_update" job to deploy the bundle.
